@@ -1,31 +1,11 @@
 CM2 — toString
 
---- Exercice 1 ---
-Ce que je pensais voir : les infos de Pikachu et Évoli, ou une erreur de compilation parce qu'on passe directement un objet à println.
-Résultat affiché :
-Pokemon@372f7a8d
-Pokemon@2f92e0f4
-Fiche Pokédex : Pokemon@2f92e0f4
-(Les caractères après le @ changent à chaque exécution.)
-
---- Exercice 2 ---
-Résultat après avoir ajouté @Override public String toString() dans Pokemon :
-Pikachu | niv. 25 | PV : 55 | capturé : false
-Évoli | niv. 1 | PV : 10 | capturé : false
-Fiche Pokédex : Évoli | niv. 1 | PV : 10 | capturé : false
-
---- Exercice 3 ---
-Résultat après avoir remplacé le contenu de afficher() par System.out.println(this.toString()); :
-Pikachu | niv. 25 | PV : 55 | capturé : false
-Pikachu est capturé !
-Pikachu | niv. 25 | PV : 55 | capturé : true
-Fiche Pokédex : Pikachu | niv. 25 | PV : 55 | capturé : true
-
---- Questions ---
+Questions
 
 1. D'où venait la toString() qui affichait Pokemon@... ?
-Elle vient de la classe Object, dont toutes les classes Java héritent automatiquement par défaut. Tant qu'on ne redéfinit pas toString() dans notre classe, 
-Java utilise la version de base d'Object qui affiche simplement le nom de la classe, un « @ » et son code de hachage (hashCode) en hexadécimal.
+Elle vient de la classe Object, dont toutes les classes Java héritent automatiquement par défaut. 
+Tant qu'on ne redéfinit pas toString() dans notre classe, Java utilise la version de base d'Object 
+qui affiche simplement le nom de la classe, un « @ » et son code de hachage (hashCode) en hexadécimal.
 
 2. Qui appelle toString() dans println(pikachu) et dans "Fiche Pokédex : " + evoli ?
 - Dans System.out.println(pikachu), c'est la méthode println elle-même qui appelle automatiquement pikachu.toString() pour récupérer du texte à afficher à l'écran.
