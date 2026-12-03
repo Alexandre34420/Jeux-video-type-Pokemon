@@ -1,0 +1,33 @@
+CM2 — @Override
+
+ Questions
+
+1. Que veut dire « redéfinir » une méthode ? De quelle classe vient la méthode toString() que tu redéfinis ?
+Redéfinir une méthode, c'est réécrire dans une classe fille une méthode qui existe déjà dans sa classe mère avec la même signature pour changer son comportement. 
+Ici, la méthode toString() vient de la classe Object, dont toutes les classes Java héritent automatiquement.
+
+2. Que vérifie le compilateur quand il voit @Override ? Où place-t-on @Override ?
+Quand le compilateur voit @Override, il vérifie que la méthode juste en dessous existe bien dans la classe mère
+(ou dans une interface implémentée) avec exactement le même nom, les mêmes paramètres, un type de retour compatible et une visibilité au moins aussi large. 
+On place @Override juste au-dessus de la déclaration de la méthode concernée.
+
+3. Comparé à l'exercice 2, pourquoi l'exercice 3 est-il plus dangereux ?
+À l'exercice 2, grâce à @Override, le programme refuse de compiler : on repère tout de suite la faute de frappe avant même de lancer le code. 
+À l'exercice 3, sans @Override, Java ne signale aucune erreur : il croit simplement qu'on a créé une nouvelle méthode tostring() en plus du toString() d'Object. 
+Le bug ne voit pas à la compilation et ne se voit qu'à l'exécution avec un mauvais affichage.
+
+4. Pourquoi, à l'exercice 3, afficher() affichait-elle elle aussi Pokemon@... ?
+Parce que dans Pokemon, la méthode afficher() appelle System.out.println(this.toString()). Comme notre méthode s'appelait tostring() 
+avec un s minuscule, ce n'était pas toString() : du coup, this.toString() a appelé la méthode toString() héritée d'Object, qui renvoie Pokemon@.
+
+5. D'après les exercices 4 à 6, quelles parties de la déclaration doivent être identiques à celle de la méthode d'origine ?
+D'après les erreurs obtenues, il faut respecter :
+- le nom exact de la méthode (sensible aux majuscules/minuscules),
+- la liste exacte des paramètres (nombre et types),
+- le type de retour (compatible avec celui d'origine, ici String),
+- la visibilité (elle ne peut pas être plus restrictive que celle de la méthode d'origine, donc elle doit rester public).
+
+6. Peut-on écrire @Override au-dessus de attaquer ? Pourquoi ?
+Non, on ne peut pas mettre @Override au-dessus de attaquer(Pokemon cible). Cette méthode a été créée uniquement dans la classe Pokemon : 
+elle n'existe ni dans Object, ni dans aucune classe mère ou interface de Pokemon. Le compilateur afficherait donc l'erreur
+ « method does not override or implement a method from a supertype ».
