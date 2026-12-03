@@ -8,7 +8,7 @@ Ici, la méthode toString() vient de la classe Object, dont toutes les classes J
 
 2. Que vérifie le compilateur quand il voit @Override ? Où place-t-on @Override ?
 Quand le compilateur voit @Override, il vérifie que la méthode juste en dessous existe bien dans la classe mère
-(ou dans une interface implémentée) avec exactement le même nom, les mêmes paramètres, un type de retour compatible et une visibilité au moins aussi large. 
+(ou dans une interface implémentée) avec exactement le même nom, les mêmes paramètres, un type de retour compatible et une visibilité grande. 
 On place @Override juste au-dessus de la déclaration de la méthode concernée.
 
 3. Comparé à l'exercice 2, pourquoi l'exercice 3 est-il plus dangereux ?
