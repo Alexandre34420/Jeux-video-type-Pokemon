@@ -24,16 +24,20 @@ Fiche Pokédex : Pikachu | niv. 25 | PV : 55 | capturé : true
 --- Questions ---
 
 1. D'où venait la toString() qui affichait Pokemon@... ?
-Elle vient de la classe Object, dont toutes les classes Java héritent automatiquement par défaut. Tant qu'on ne redéfinit pas toString() dans notre classe (comme c'était aussi le cas sur Vehicule et Client au début du projet AutoLoc Pro avant l'étape 2), Java utilise la version de base d'Object qui affiche simplement le nom de la classe, un « @ » et son code de hachage (hashCode) en hexadécimal.
+Elle vient de la classe Object, dont toutes les classes Java héritent automatiquement par défaut. Tant qu'on ne redéfinit pas toString() dans notre classe, 
+Java utilise la version de base d'Object qui affiche simplement le nom de la classe, un « @ » et son code de hachage (hashCode) en hexadécimal.
 
 2. Qui appelle toString() dans println(pikachu) et dans "Fiche Pokédex : " + evoli ?
-- Dans System.out.println(pikachu), c'est la méthode println elle-même qui appelle automatiquement pikachu.toString() pour récupérer du texte à afficher à l'écran (exactement comme quand on parcourt un tableau de Vehicule avec System.out.println(v)).
+- Dans System.out.println(pikachu), c'est la méthode println elle-même qui appelle automatiquement pikachu.toString() pour récupérer du texte à afficher à l'écran.
 - Dans "Fiche Pokédex : " + evoli, c'est l'opérateur + de concaténation : dès qu'on colle une String avec un objet, Java convertit automatiquement l'objet en String en appelant evoli.toString().
 
 3. Pourquoi toString() retourne-t-elle une String au lieu de l'afficher ? Quelle ligne serait impossible sinon ?
-Parce que le rôle de toString() est uniquement de fabriquer la description texte de l'objet pour qu'on puisse la réutiliser comme on veut (l'afficher, la mettre dans une variable, la concaténer, etc.). Si elle faisait directement un System.out.println (donc avec un type de retour void), la ligne :
-String fiche = "Fiche Pokédex : " + evoli;
-(ainsi que System.out.println("Fiche Pokédex : " + pikachu); à l'exercice 3) serait impossible et provoquerait une erreur de compilation, car on ne peut pas additionner du texte avec void.
+Parce que le rôle de toString() est uniquement de fabriquer la description de l'objet pour qu'on puisse la réutiliser comme on veut
+donc l'afficher, la mettre dans une variable, la concaténer. Si elle faisait directement un System.out.println, la ligne qui serait impossible est :
+String fiche = "Fiche Pokédex : " + evoli; et ainsi que System.out.println("Fiche Pokédex : " + pikachu); à l'exercice 3) serait impossible et provoquerait 
+une erreur de compilation, car on ne peut pas additionner du texte avec void.
 
 4. Quel est l'intérêt de l'exercice 3 ? Combien d'endroits modifier pour afficher PV : 43/55 ?
-Ça évite de dupliquer le code d'affichage à deux endroits : toString() s'occupe de mettre en forme le texte, et afficher() se contente de l'imprimer (comme afficherInfos() qui appelle System.out.println(this) dans Vehicule). Si on veut changer le format pour afficher « PV : 43/55 », il faut modifier un seul endroit : le return de toString() dans Pokemon, et afficher() sera automatiquement à jour.
+L'intérêt est que ça évite de copier le code d'affichage à deux endroits : toString() s'occupe de mettre en forme le texte, et afficher() 
+se contente de l'imprimer. Si on veut modifier le format pour afficher « PV : 43/55 », 
+il faut modifier un seul endroit : le return de toString() dans Pokemon, et afficher() sera automatiquement à jour.
