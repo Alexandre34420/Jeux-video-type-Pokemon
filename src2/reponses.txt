@@ -8,8 +8,10 @@ Tant qu'on ne redéfinit pas toString() dans notre classe, Java utilise la versi
 qui affiche simplement le nom de la classe, un « @ » et son code de hachage (hashCode) en hexadécimal.
 
 2. Qui appelle toString() dans println(pikachu) et dans "Fiche Pokédex : " + evoli ?
-- Dans System.out.println(pikachu), c'est la méthode println elle-même qui appelle automatiquement pikachu.toString() pour récupérer du texte à afficher à l'écran.
-- Dans "Fiche Pokédex : " + evoli, c'est l'opérateur + de concaténation : dès qu'on colle une String avec un objet, Java convertit automatiquement l'objet en String en appelant evoli.toString().
+- Dans System.out.println(pikachu), c'est la méthode println elle-même qui appelle automatiquement pikachu.toString() 
+pour récupérer du texte à afficher à l'écran.
+- Dans "Fiche Pokédex : " + evoli, c'est l'opérateur + de concaténation : dès qu'on colle une String avec un objet, 
+Java convertit automatiquement l'objet en String en appelant evoli.toString().
 
 3. Pourquoi toString() retourne-t-elle une String au lieu de l'afficher ? Quelle ligne serait impossible sinon ?
 Parce que le rôle de toString() est uniquement de fabriquer la description de l'objet pour qu'on puisse la réutiliser comme on veut
