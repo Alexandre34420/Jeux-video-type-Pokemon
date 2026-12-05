@@ -1,15 +1,19 @@
+package exercices;
+
 public class Pokemon {
     private String nom;
     private int niveau;
     private int pointsDeVie;
     private boolean capture;
-
+    private static int nombreCreer = 0;  // une variable static est une variable qui est partagée à tous
+                                         // les objets d'une classe, n'importe quelle pokemon creer peut accéder à nombreCreer
     public Pokemon() {
         this("MissingNo.", 1, 10);
     }
 
     public Pokemon(String nom) {
         this(nom, 1, 10);
+        nombreCreer++;
     }
 
     public Pokemon(String nom, int niveau, int pointsDeVie) {
@@ -38,6 +42,10 @@ public class Pokemon {
         return capture;
     }
 
+    public int getnombreCreer() {
+        return nombreCreer;
+    }
+
     public void setNom(String nom) {
         this.nom = nom;
     }
@@ -50,13 +58,13 @@ public class Pokemon {
         }
     }
 
-    @Override
-    public String toString() {
-        return this.nom + " | niv. " + this.niveau + " | PV : " + this.pointsDeVie + " | capturé : " + this.capture;
-    }
-
     public void afficher() {
         System.out.println(this.toString());
+    }
+
+    @Override
+    public String toString() {
+        return nom + " | niv. " + niveau + " | PV : " + pointsDeVie + " | capturé : " + capture;
     }
 
     public void capturer() {
@@ -84,4 +92,3 @@ public class Pokemon {
         }
     }
 }
-
