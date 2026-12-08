@@ -1,18 +1,20 @@
 package exercices;
 
 public class Pokemon {
-    private String nom;
+    protected String nom;
     private int niveau;
     private int pointsDeVie;
     private boolean capture;
     private static int nombreCreer = 0;  // une variable static est une variable qui est partagée à tous
                                          // les objets d'une classe, n'importe quelle pokemon creer peut accéder à nombreCreer
+    protected String couleur;
     public Pokemon() {
         this("MissingNo.", 1, 10);
     }
 
     public Pokemon(String nom) {
         this(nom, 1, 10);
+        System.out.println ("ici");
         nombreCreer++;
     }
 
