@@ -45,9 +45,13 @@ Pour Dracaufeu (qui est de type PokemonFeuVol), la classe PokemonFeuVol
 ne redéfinit pas attaquer(), donc Java remonte à sa classe mère directe et exécute la version écrite dans PokemonFeu.
 
 7. Pourquoi le tableau doit-il être de type Pokemon[] ? Que se passerait-il avec un tableau PokemonFeu[] ?
-Le tableau doit être de type Pokemon[] parce que Pokemon est le type mère commun à tous les Pokémon : grâce à l'UpCast, une case de type Pokemon peut recevoir n'importe quelle sous-classe (Feu, Eau, Plante, FeuVol...).
-Si le tableau était de type PokemonFeu[], il ne pourrait accepter que des PokemonFeu et ses filles (comme PokemonFeuVol) : essayer d'y mettre Pikachu, Carapuce ou Bulbizarre provoquerait une erreur de compilation (types incompatibles).
+Le tableau doit être de type Pokemon[] parce que Pokemon est le type mère commun à tous les Pokémon : 
+grâce à l'UpCast, une case de type Pokemon peut recevoir n'importe quelle sous-classe (Feu, Eau, Plante, FeuVol...).
+Si le tableau était de type PokemonFeu[], il ne pourrait accepter que des PokemonFeu et ses filles 
+(comme PokemonFeuVol) : essayer d'y mettre Pikachu, Carapuce ou Bulbizarre provoquerait une erreur de compilation (types incompatibles).
 
 8. Pour ajouter à l'équipe un Pokémon d'un nouveau type, Électrik, que faut-il écrire ? Faut-il modifier les boucles ?
-Il suffit de créer une nouvelle classe PokemonElectrik extends Pokemon avec son constructeur et sa redéfinition de attaquer(Pokemon cible) (et éventuellement afficher()), puis de mettre un new PokemonElectrik(...) dans le tableau equipe.
-Il n'y a pas besoin de toucher aux boucles for : comme elles manipulent des références de type Pokemon, elles fonctionneront directement avec ce nouveau type.
+Il suffit de créer une nouvelle classe PokemonElectrik extends Pokemon avec son constructeur 
+et sa redéfinition de attaquer(Pokemon cible) (et éventuellement afficher()), puis de mettre un new PokemonElectrik(...) dans le tableau equipe.
+Il n'y a pas besoin de toucher aux boucles for : comme elles manipulent des références de type Pokemon, 
+elles fonctionneront directement avec ce nouveau type.
