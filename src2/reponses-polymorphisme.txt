@@ -1,0 +1,53 @@
+CM3 — UpCast
+
+Questions
+
+1. Qu'est-ce que le polymorphisme, d'après ton cours ? Dans ton projet, 
+quelle est « l'interface unique », et quels sont les « différents types » ?
+Le polymorphisme, c'est le fait de pouvoir manipuler des objets de différents 
+types à travers une même interface unique (un type parent commun), tout en laissant 
+chaque objet réagir à sa manière. Dans notre projet, l'interface unique
+est la classe mère Pokemon (avec ses méthodes comme afficher() et attaquer()), 
+et les différents types sont Pokemon ainsi que ses sous-classes PokemonFeu, 
+PokemonEau, PokemonPlante et PokemonFeuVol.
+
+2. Qu'est-ce qu'un UpCast ? Dans Pokemon starter = new PokemonFeu(...), 
+quel est le type de la variable ? Le type de l'objet ? 
+Pourquoi n'a-t-on rien à écrire de plus ?
+Un UpCast consiste à ranger un objet d'une classe fille dans une variable du type d'une classe mère 
+(on remonte dans la hiérarchie d'héritage).
+Dans Pokemon starter = new PokemonFeu(...) :
+- le type de la variable est Pokemon
+- le type réel de l'objet en mémoire est PokemonFeu.
+On n'a rien à écrire de plus (pas besoin de cast entre parenthèses) parce qu'un PokemonFeu est un Pokemon : 
+cette conversion est toujours vraie et sûre, donc Java la fait automatiquement.
+
+3. À l'exercice 1, starter est déclaré Pokemon. Quelle version d'afficher() s'est exécutée ? Pourquoi ?
+C'est la version redéfinie dans PokemonFeu qui s'est exécutée (celle qui affiche aussi "Type Feu, flamme : 3"). 
+Même si la variable starter est de type Pokemon, Java regarde à l'exécution le type réel de l'objet en mémoire 
+(qui est un PokemonFeu) pour choisir la bonne méthode : c'est la liaison dynamique.
+
+4. À l'exercice 2, l'objet est bien un PokemonFeu. Pourquoi attiser() est-elle refusée ?
+Parce qu'au moment de compiler, Java ne vérifie que le type de la variable (Pokemon). 
+Comme la méthode attiser() n'existe pas dans la classe Pokemon, le compilateur refuse 
+l'appel avant même de lancer le programme, même si l'objet réel en mémoire est un PokemonFeu.
+
+5. Complète la phrase : « La variable décide de ……, l'objet décide de …… ».
+« La variable décide de quelles méthodes on a le droit d'appeler (à la compilation), 
+l'objet décide de quelle version de la méthode s'exécute (à l'exécution). »
+
+6. Dans la boucle de l'exercice 4, equipe[i] est toujours de type Pokemon. 
+Comment Java choisit-il la bonne version d'attaquer ? 
+Pour Dracaufeu, dans quelle classe est écrite la version exécutée ?
+À chaque tour de boucle, Java regarde le vrai type de l'objet stocké dans la case 
+equipe[i] en mémoire et exécute la méthode attaquer correspondante.
+Pour Dracaufeu (qui est de type PokemonFeuVol), la classe PokemonFeuVol 
+ne redéfinit pas attaquer(), donc Java remonte à sa classe mère directe et exécute la version écrite dans PokemonFeu.
+
+7. Pourquoi le tableau doit-il être de type Pokemon[] ? Que se passerait-il avec un tableau PokemonFeu[] ?
+Le tableau doit être de type Pokemon[] parce que Pokemon est le type mère commun à tous les Pokémon : grâce à l'UpCast, une case de type Pokemon peut recevoir n'importe quelle sous-classe (Feu, Eau, Plante, FeuVol...).
+Si le tableau était de type PokemonFeu[], il ne pourrait accepter que des PokemonFeu et ses filles (comme PokemonFeuVol) : essayer d'y mettre Pikachu, Carapuce ou Bulbizarre provoquerait une erreur de compilation (types incompatibles).
+
+8. Pour ajouter à l'équipe un Pokémon d'un nouveau type, Électrik, que faut-il écrire ? Faut-il modifier les boucles ?
+Il suffit de créer une nouvelle classe PokemonElectrik extends Pokemon avec son constructeur et sa redéfinition de attaquer(Pokemon cible) (et éventuellement afficher()), puis de mettre un new PokemonElectrik(...) dans le tableau equipe.
+Il n'y a pas besoin de toucher aux boucles for : comme elles manipulent des références de type Pokemon, elles fonctionneront directement avec ce nouveau type.
