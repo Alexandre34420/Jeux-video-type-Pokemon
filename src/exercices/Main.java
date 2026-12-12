@@ -1,24 +1,28 @@
 package exercices;
 
+
 public class Main {
     public static void main(String[] args) {
-    PokemonFeu salameche = new PokemonFeu("salameche");
-    Pokemon carapuce = new Pokemon ("carapuce");
-    PokemonFeuVole dracaufeu = new PokemonFeuVole("dracaufeu");
-    salameche.afficher();
-    salameche.setNom("salameche");
-    salameche.afficher2();
-    salameche.couleur = "rouge";
-    carapuce.couleur = "bleu";
-    dracaufeu.setCouleur();
-    System.out.println (salameche.couleur);
-    System.out.println (carapuce.couleur);
+        Pokemon[] equipe = new Pokemon[5];
+        equipe[0] = new PokemonPlante ("Ronflex", 12, 33);
+        equipe[1] = new PokemonFeu("Salamèche", 12, 39);
+        equipe[2] = new PokemonEau("Carapuce", 10, 44);
+        equipe[3] = new PokemonPlante("Bulbizarre", 11, 45);
+        equipe[4] = new PokemonFeu("Dracaufeu", 36, 78);
 
-    String chiffre1 = "jaune";
-    String chiffre2 = "jaune";
+        Pokemon ronflex = new PokemonPlante("Ronflex", 30, 100);
+        for (int i = 0; i < 5; i++) {
+            equipe[i].attaquer(ronflex);
+            equipe[i].getType();
+        }
+        ronflex.afficher();
 
-    System.out.println (chiffre1.equals(chiffre2));
-    System.out.println (chiffre1 == chiffre2);
-
+        System.out.println("--- Mon équipe ---");
+        for (int i = 0; i < equipe.length; i++) {
+            equipe[i].afficher();
+        }
+        PokemonFeuVole dracaufeu = new PokemonFeuVole("Dracaufeu");
+        dracaufeu.nager();
+        dracaufeu.voler();
     }
 }

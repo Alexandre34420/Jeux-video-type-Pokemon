@@ -2,9 +2,14 @@ package exercices;
 
 public class PokemonFeu extends Pokemon {
     private int flamme;
+    public String type = "Feu";
 
     public PokemonFeu(String nom) {
         super(nom);
+    }
+
+    public PokemonFeu(String nom, int niveau, int pointsDeVie) {
+        super(nom, niveau, pointsDeVie);
     }
 
     public PokemonFeu (int flamme) {
@@ -31,10 +36,12 @@ public class PokemonFeu extends Pokemon {
         super.afficher();
     }
 
-    @Override
-    public void attaquer(Pokemon cible) {
+   public void attaquer(Pokemon cible) {
         System.out.println (this.nom + "lance une flamme");
-        super.attaquer(cible);
+    }
+
+    public void getType () {
+        System.out.println ("Le pokemon" + this.nom + "est de type" + this.type);
     }
 }
 

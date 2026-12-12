@@ -1,6 +1,6 @@
 package exercices;
 
-public class Pokemon {
+public abstract class Pokemon {
     protected String nom;
     private int niveau;
     private int pointsDeVie;
@@ -86,11 +86,9 @@ public class Pokemon {
         return pointsDeVie == 0;
     }
 
-    public void attaquer(Pokemon cible) {
-        System.out.println(nom + " attaque " + cible.nom + " : " + niveau + " dégâts.");
-        boolean ko = cible.subirDegats(niveau);
-        if (ko) {
-            System.out.println(cible.nom + " est K.O. !");
-        }
-    }
+    public abstract void attaquer(Pokemon cible);
+
+    public abstract void getType ();
+
+
 }
